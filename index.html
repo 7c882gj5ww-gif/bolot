@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halyк MasterCard World Elite Imperial - Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            padding: 40px 20px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .card-icon {
+            font-size: 24px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .cta-section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 14px 40px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .cta-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs {
+                gap: 5px;
+            }
+
+            .nav-btn {
+                padding: 10px 16px;
+                font-size: 12px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">💳 Halyк MasterCard World Elite Imperial</div>
+            <div class="tagline">Premium Card Features & Benefits Portal</div>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+            <button class="nav-btn" onclick="showSection('rewards')">Rewards</button>
+            <button class="nav-btn" onclick="showSection('travel')">Travel</button>
+            <button class="nav-btn" onclick="showSection('lifestyle')">Lifestyle</button>
+            <button class="nav-btn" onclick="showSection('protection')">Protection</button>
+            <button class="nav-btn" onclick="showSection('eligibility')">Eligibility</button>
+        </div>
+
+        <!-- Overview Section -->
+        <div id="overview" class="section active">
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number">5*</div>
+                    <div class="stat-label">Premium Card Rating</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">60+</div>
+                    <div class="stat-label">Countries Accepted</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Concierge Support</div>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3><span class="card-icon">⭐</span> Premium Status</h3>
+                    <p>Enjoy elite status and exclusive privileges as a MasterCard World Elite cardholder. Access premium lounges, priority services, and VIP treatment worldwide.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🌍</span> Global Acceptance</h3>
+                    <p>Your card is accepted at millions of merchants worldwide. Use it confidently across all continents with excellent exchange rates.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🔒</span> Advanced Security</h3>
+                    <p>Latest EMV chip technology and fraud detection systems protect your account 24/7. Zero liability for unauthorized transactions.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rewards Section -->
+        <div id="rewards" class="section">
+            <div class="card">
+                <h3><span class="card-icon">🎁</span> Rewards Program</h3>
+                <p>Earn points on every purchase and enjoy exclusive redemption options:</p>
+                <ul class="feature-list">
+                    <li>1 point per 1 USD spent on most purchases</li>
+                    <li>Bonus points on travel and dining</li>
+                    <li>Triple points on premium partner merchants</li>
+                    <li>Annual points bonus on card anniversary</li>
+                    <li>Flexible redemption: cashback, travel, or merchandise</li>
+                    <li>Points never expire</li>
+                    <li>Transfer points to premium travel partners</li>
+                </ul>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3><span class="card-icon">✈️</span> Travel Rewards</h3>
+                    <p>Earn double points on flights, hotels, and travel bookings. Perfect for frequent travelers.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🍽️</span> Dining Rewards</h3>
+                    <p>Get bonus points at fine dining establishments and premium restaurants worldwide.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">💰</span> Cashback Options</h3>
+                    <p>Convert accumulated points to cash or statement credits instantly.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Travel Section -->
+        <div id="travel" class="section">
+            <div class="card-grid">
+                <div class="card">
+                    <h3><span class="card-icon">🛫</span> Airport Lounge Access</h3>
+                    <p>Enjoy unlimited access to premium airport lounges worldwide through Priority Pass. Relax before your flight with complimentary food, beverages, and Wi-Fi.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🎫</span> Trip Interruption Insurance</h3>
+                    <p>Coverage up to $5,000 if your trip is interrupted due to covered reasons. Protects your travel investment.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🏥</span> Travel Medical Insurance</h3>
+                    <p>Comprehensive medical coverage up to $250,000 worldwide. Emergency dental and evacuation coverage included.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🧳</span> Baggage Protection</h3>
+                    <p>Coverage up to $2,500 for lost, damaged, or delayed baggage. Protects your belongings on every trip.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🚗</span> Car Rental Coverage</h3>
+                    <p>Primary collision damage waiver on rental cars worldwide. No additional insurance needed.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🌐</span> Global Concierge</h3>
+                    <p>24/7 travel assistance: flight bookings, hotel reservations, restaurant reservations, and emergency support worldwide.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lifestyle Section -->
+        <div id="lifestyle" class="section">
+            <div class="card-grid">
+                <div class="card">
+                    <h3><span class="card-icon">🎪</span> Entertainment Privileges</h3>
+                    <p>Access to exclusive events, concerts, theater shows, and sports events. Early booking access for popular events.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🍽️</span> Dining Experiences</h3>
+                    <p>Curated fine dining experiences at Michelin-starred restaurants. Special discounts and reserved tables for cardholders.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🏨</span> Hotel Benefits</h3>
+                    <p>Exclusive rates at luxury hotels worldwide. Room upgrades, late checkout, and complimentary amenities.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">💳</span> Concierge Shopping</h3>
+                    <p>Personal shopping assistance for luxury items, gift selection, and exclusive access to limited-edition products.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🏋️</span> Wellness Programs</h3>
+                    <p>Discounted access to premium fitness centers, spas, and wellness retreats worldwide.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🎓</span> Exclusive Memberships</h3>
+                    <p>Complimentary memberships to premium clubs and exclusive access to VIP events and networking opportunities.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Protection Section -->
+        <div id="protection" class="section">
+            <div class="card">
+                <h3><span class="card-icon">🛡️</span> Comprehensive Protection</h3>
+                <p>Your card includes multiple layers of protection:</p>
+                <ul class="feature-list">
+                    <li>Zero liability for unauthorized charges</li>
+                    <li>Purchase protection up to $10,000</li>
+                    <li>Extended warranty (2 extra years)</li>
+                    <li>Return protection for merchandise</li>
+                    <li>Price protection on purchases</li>
+                    <li>Identity theft protection</li>
+                    <li>24/7 fraud monitoring</li>
+                </ul>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3><span class="card-icon">📱</span> Purchase Protection</h3>
+                    <p>Up to $10,000 coverage on eligible purchases. Protection against damage, theft, or loss within 90 days of purchase.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">⏰</span> Extended Warranty</h3>
+                    <p>Automatic 2-year warranty extension on eligible purchases. Total coverage up to 5 years.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="card-icon">🔄</span> Return Protection</h3>
+                    <p>If a merchant refuses to accept a return, we'll process a refund up to $300 per item, $1,000 annually.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Eligibility Section -->
+        <div id="eligibility" class="section">
+            <div class="card">
+                <h3><span class="card-icon">✅</span> Eligibility Requirements</h3>
+                <ul class="feature-list">
+                    <li>Minimum age: 18 years</li>
+                    <li>Permanent resident or employed in Kazakhstan</li>
+                    <li>Minimum monthly income requirement: $3,000 USD equivalent</li>
+                    <li>Valid passport or national ID</li>
+                    <li>Active bank account with Halyк Bank</li>
+                    <li>Good credit history</li>
+                    <li>No previous defaults or serious delinquencies</li>
+                </ul>
+            </div>
+
+            <div class="cta-section">
+                <h2>Ready to Apply?</h2>
+                <p style="margin: 15px 0; color: #666;">Upgrade your financial life with premium benefits and exclusive privileges</p>
+                <button class="cta-btn" onclick="alert('Visit halykbank.kz to apply for this premium card!')">Apply Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
